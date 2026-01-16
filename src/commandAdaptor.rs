@@ -1,5 +1,15 @@
-use robot::utils::{Message};
+use robot::utils::{Message, Orientation, Position};
 
+
+pub fn parse_orientation(ori_string: &str) -> Result<Orientation, &str> {
+    match ori_string {
+         "NORTH" => Ok(Orientation::NORTH),
+         "EAST" => Ok(Orientation::EAST),
+         "SOUTH" => Ok(Orientation::SOUTH),
+         "WEST" => Ok(Orientation::WEST),
+         _ => Err("invalid orientation"),
+    }
+}
 
 pub fn process_command(commandString: &str) -> Result<Message, &str> {
     println!("process command is called!! {commandString}!!");
@@ -31,21 +41,28 @@ pub fn process_command(commandString: &str) -> Result<Message, &str> {
          ori_data.push(element);
       }
 
-      let cmd_string = String::from_utf8(cmd_data).expect("invalid cmd");
+      let cmd_string = String::from_utf8(cmd_data).expect("error utf cmd data");
       match &cmd_string[..] {
       "MOVE" => Ok(Message::Move),
       "LEFT" => Ok(Message::Left),
       "RIGHT" => Ok(Message::Right),
       "REPORT" => Ok(Message::Report),
       "PLACE" => {
-         let x_string = String::from_utf8(x_data).expect("invalid x");
-         let y_string = String::from_utf8(y_data).expect("invalid y");
+         let x_string = String::from_utf8(x_data).expect("error utf x data");
+         let y_string = String::from_utf8(y_data).expect("error utf y data");
          let ori_string = String::from_utf8(ori_data).expect("invalid orientation");
-         println!("x:{}", x_string);
-         println!("y:{}", y_string);
-         println!("orientation:{}", ori_string);
+         let position_result_tu = (x_string.parse::<i32>(), y_string.parse::<i32>(), parse_orientation(&ori_string[..]));
 
-         Err("message")
+         match position_result_tu {
+            (Ok(x), Ok(y), Ok(orientation)) => { 
+               let position = Position::new(x,y,orientation);
+               return Ok(Message::PlaceRobot(position));
+            }
+            _  => {
+               return Err("Invalid place robot command");
+            }
+         }
+    
       }
       _ => {
         Err("invalid cmd")

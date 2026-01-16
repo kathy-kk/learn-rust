@@ -44,7 +44,11 @@ impl fmt::Display for Message {
             Message::Left => write!(f, "Left"),
             Message::Right => write!(f, "Right"),
             Message::Report => write!(f, "Report"),
-            Message::PlaceRobot(Position) => write!(f, "PlaceRobot")
+            Message::PlaceRobot(position) =>  {
+                println!("x: {}", position.x);
+                println!("y: {}", position.y);
+                write!(f, "PlaceRobot")
+            }
         }
     }
 }
