@@ -7,11 +7,22 @@ pub enum Orientation {
   WEST,
 }
 
+impl fmt::Display for Orientation {
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+        match self {
+            Orientation::NORTH => write!(f, "North"),
+            Orientation::EAST => write!(f, "East"),
+            Orientation::SOUTH => write!(f, "South"),
+            Orientation::WEST => write!(f, "West")
+        }
+    }
+}
+
 
 pub struct Position {
-    x: i32,
-    y: i32,
-    orientation: Orientation,
+   pub x: i32,
+   pub y: i32,
+   pub orientation: Orientation,
 }
 
 impl Position {
@@ -24,9 +35,15 @@ impl Position {
     }
 }
 
+impl fmt::Display for Position {
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+      write!(f, "x:{} y:{} orientation:{}", self.x, self.y, self.orientation.to_string())
+    }
+}
+
 pub trait ToyRobot {
-    fn get_robot(&self) -> &Position;
-    fn place_robot(&mut self, position: &Position);
+    fn get_robot(&self) -> &Option<Position>;
+    fn place_robot(&mut self, position: Position);
 }
 
 pub enum Message {
@@ -45,9 +62,8 @@ impl fmt::Display for Message {
             Message::Right => write!(f, "Right"),
             Message::Report => write!(f, "Report"),
             Message::PlaceRobot(position) =>  {
-                println!("x: {}", position.x);
-                println!("y: {}", position.y);
-                write!(f, "PlaceRobot")
+                write!(f, "PlaceRobot {}", position)
+
             }
         }
     }

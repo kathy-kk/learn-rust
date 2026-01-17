@@ -1,5 +1,31 @@
-use robot::utils::{Message, Orientation, Position};
+use robot::utils::{Message, Orientation, Position, ToyRobot};
 
+
+pub struct CommandAdaptor<T:ToyRobot> {
+    toy_robot: T
+}
+
+impl<T:ToyRobot> CommandAdaptor<T> {
+ 
+    pub fn new(toy_robot: T) -> Self {
+        Self {toy_robot}
+    }
+
+    pub fn process_message(&mut self, message: Message) {
+      match message {
+        Message::PlaceRobot(position) => self.toy_robot.place_robot(position),
+        Message::Report => {
+            if let Some(position) =  self.toy_robot.get_robot() {
+                println!("{}", position);
+           
+            } else {
+                println!("Robot not placed");
+            }
+        },
+        _  => {}
+      }
+    }
+}
 
 pub fn parse_orientation(ori_string: &str) -> Result<Orientation, &str> {
     match ori_string {
