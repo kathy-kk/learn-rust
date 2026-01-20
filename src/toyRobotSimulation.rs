@@ -1,4 +1,4 @@
-use robot::utils::{Position, ToyRobot};
+use robot::utils::{Position, ToyRobot, Orientation, Coordinate};
 
 pub struct ToyRobotSimulation {
   table_size_x: i32,
@@ -19,6 +19,24 @@ impl ToyRobot for ToyRobotSimulation {
   fn get_robot(&self) -> &Option<Position> {
     &self.robot
   }
+
+  fn move_robot(&mut self) {
+
+    if let Some(position) = &self.robot {
+        let forward_mov: Coordinate = position.orientation().forward_movement();
+        let new_x = position.x() + forward_mov.x();
+        let new_y = position.y() + forward_mov.y();
+        let new_orientation: Orientation = Orientation::from(position.orientation());
+        let new_position = Position::new(new_x, new_y, new_orientation);
+        if self.is_position_valid(&new_position) {
+            self.robot = Some(new_position);
+        } else {
+            println!("cannot move robot");
+        }
+    } else {
+       println!("place toy robot")
+    }
+  }
 }
 
 impl ToyRobotSimulation {
@@ -28,8 +46,8 @@ impl ToyRobotSimulation {
 
   fn is_position_valid(&self, position: &Position) -> bool {
 
-    let x_in_range = position.x >= 0 && position.x < self.table_size_x;
-    let y_in_range = position.y >= 0 && position.y < self.table_size_y;
+    let x_in_range = position.x() >= 0 && position.x() < self.table_size_x;
+    let y_in_range = position.y() >= 0 && position.y() < self.table_size_y;
     return x_in_range && y_in_range
   }
 }

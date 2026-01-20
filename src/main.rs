@@ -31,8 +31,6 @@ fn main() {
         Ok(m) => command_adaptor.process_message(m),
         Err(e) => { println!("error {}", e); }
     }
-
-    
     }
 
 }

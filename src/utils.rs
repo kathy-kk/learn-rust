@@ -18,11 +18,50 @@ impl fmt::Display for Orientation {
     }
 }
 
+impl Orientation {
+    pub fn forward_movement(&self) -> Coordinate{
+        match self {
+          Orientation::NORTH => Coordinate { x: 0, y: 1 },
+          Orientation::EAST => Coordinate { x: 1, y: 0 },
+          Orientation::SOUTH => Coordinate { x: 0, y: -1 },
+          Orientation::WEST => Coordinate { x: -1, y: 0 },
+        }
+    }
+
+    pub fn from(ori_data: &Orientation) -> Self {
+        match ori_data {
+          Orientation::NORTH => Orientation::NORTH,
+          Orientation::EAST => Orientation::EAST,
+          Orientation::SOUTH => Orientation::SOUTH,
+          Orientation::WEST => Orientation::WEST,
+        }
+    }
+}
+
+pub struct Coordinate {
+    x: i32,
+    y: i32,
+}
+
+impl Coordinate {
+    pub fn new(x: i32, y: i32) -> Self {
+      Coordinate {
+        x,y
+      }
+    }
+    pub fn x(&self) -> i32 {
+        self.x
+    }
+    pub fn y(&self) -> i32 {    
+        self.y
+    }
+}
+
 
 pub struct Position {
-   pub x: i32,
-   pub y: i32,
-   pub orientation: Orientation,
+   x: i32,
+   y: i32,
+   orientation: Orientation,
 }
 
 impl Position {
@@ -32,6 +71,17 @@ impl Position {
         y,
         orientation,
       }
+    }
+
+    pub fn x(&self) -> i32 {
+        self.x
+    } 
+
+    pub fn y(&self) -> i32 {
+        self.y
+    }
+    pub fn orientation(&self) -> &Orientation {
+        &self.orientation
     }
 }
 
@@ -44,6 +94,7 @@ impl fmt::Display for Position {
 pub trait ToyRobot {
     fn get_robot(&self) -> &Option<Position>;
     fn place_robot(&mut self, position: Position);
+    fn move_robot(&mut self);
 }
 
 pub enum Message {

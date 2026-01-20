@@ -22,6 +22,9 @@ impl<T:ToyRobot> CommandAdaptor<T> {
                 println!("Robot not placed");
             }
         },
+        Message::Move => {
+          self.toy_robot.move_robot()
+        }
         _  => {}
       }
     }
