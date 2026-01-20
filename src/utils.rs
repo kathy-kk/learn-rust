@@ -43,6 +43,24 @@ pub struct Coordinate {
     y: i32,
 }
 
+pub fn left(orientation: &Orientation) -> Orientation {
+    match orientation {
+        Orientation::NORTH => Orientation::WEST,
+        Orientation::EAST => Orientation::NORTH,
+        Orientation::SOUTH => Orientation::EAST,
+        Orientation::WEST => Orientation::SOUTH,
+    }
+}
+
+pub fn right(orientation: &Orientation) -> Orientation {
+    match orientation {
+        Orientation::NORTH => Orientation::EAST,
+        Orientation::EAST => Orientation::NORTH,
+        Orientation::SOUTH => Orientation::WEST,
+        Orientation::WEST => Orientation::NORTH,
+    }
+}
+
 impl Coordinate {
     pub fn new(x: i32, y: i32) -> Self {
       Coordinate {
@@ -95,6 +113,8 @@ pub trait ToyRobot {
     fn get_robot(&self) -> &Option<Position>;
     fn place_robot(&mut self, position: Position);
     fn move_robot(&mut self);
+    fn left(&mut self);
+    fn right(&mut self);
 }
 
 pub enum Message {

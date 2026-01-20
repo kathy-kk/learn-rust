@@ -20,6 +20,30 @@ impl ToyRobot for ToyRobotSimulation {
     &self.robot
   }
 
+  fn left(&mut self) {
+    if let Some(position) = &self.robot {
+      let orientation_borrowed: &Orientation = position.orientation();
+      let new_orientation = robot::utils::left(orientation_borrowed);
+      let new_position = Position::new(position.x(), position.y(), new_orientation);
+      let new_robot = Some(new_position);
+      self.robot = new_robot;
+    } else {
+      println!("robot not placed yet");
+    }
+  }
+
+  fn right(&mut self) {
+    if let Some(position) = &self.robot {
+      let orientation_borrowed: &Orientation = position.orientation();
+      let new_orientation = robot::utils::right(orientation_borrowed);
+      let new_position = Position::new(position.x(), position.y(), new_orientation);
+      let new_robot = Some(new_position);
+      self.robot = new_robot;
+    } else {
+      println!("robot not placed yet");
+    }
+  }
+
   fn move_robot(&mut self) {
 
     if let Some(position) = &self.robot {
