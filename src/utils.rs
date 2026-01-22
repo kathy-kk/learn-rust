@@ -115,6 +115,7 @@ pub trait ToyRobot {
     fn move_robot(&mut self);
     fn left(&mut self);
     fn right(&mut self);
+    fn put_object(&mut self, x: i32, y: i32);
 }
 
 pub enum Message {
@@ -122,6 +123,7 @@ pub enum Message {
     Left,
     Right,
     PlaceRobot(Position),
+    PlaceObject(i32, i32),
     Report,
 }
 
@@ -132,6 +134,9 @@ impl fmt::Display for Message {
             Message::Left => write!(f, "Left"),
             Message::Right => write!(f, "Right"),
             Message::Report => write!(f, "Report"),
+            Message::PlaceObject(x,y) => {
+                write!(f, "PlaceObject {}, {}", x, y)
+            },
             Message::PlaceRobot(position) =>  {
                 write!(f, "PlaceRobot {}", position)
 

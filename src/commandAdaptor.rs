@@ -25,6 +25,7 @@ impl<T:ToyRobot> CommandAdaptor<T> {
         Message::Move => self.toy_robot.move_robot(),
         Message::Left => self.toy_robot.left(),
         Message::Right => self.toy_robot.right(),
+        Message::PlaceObject(x, y) => self.toy_robot.put_object(x,y),
       }
     }
 }
@@ -90,7 +91,20 @@ pub fn process_command(commandString: &str) -> Result<Message, &str> {
                return Err("Invalid place robot command");
             }
          }
-    
+      },
+      "PLACE_OBJECT" => {
+         let x_string = String::from_utf8(x_data).expect("error utf x data");
+         let y_string = String::from_utf8(y_data).expect("error utf y data");
+         let coordinate_result_tu = (x_string.parse::<i32>(), y_string.parse::<i32>());
+
+         match coordinate_result_tu {
+            (Ok(x), Ok(y)) => { 
+               return Ok(Message::PlaceObject(x,y));
+            },
+            _  => {
+               return Err("Invalid place object command");
+            }
+          }
       }
       _ => {
         Err("invalid cmd")
