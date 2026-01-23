@@ -1,10 +1,10 @@
 use std::fmt;
 
 pub enum Orientation {
-  NORTH,
-  EAST,
-  SOUTH,
-  WEST,
+    NORTH,
+    EAST,
+    SOUTH,
+    WEST,
 }
 
 impl fmt::Display for Orientation {
@@ -13,27 +13,27 @@ impl fmt::Display for Orientation {
             Orientation::NORTH => write!(f, "North"),
             Orientation::EAST => write!(f, "East"),
             Orientation::SOUTH => write!(f, "South"),
-            Orientation::WEST => write!(f, "West")
+            Orientation::WEST => write!(f, "West"),
         }
     }
 }
 
 impl Orientation {
-    pub fn forward_movement(&self) -> Coordinate{
+    pub fn forward_movement(&self) -> Coordinate {
         match self {
-          Orientation::NORTH => Coordinate { x: 0, y: 1 },
-          Orientation::EAST => Coordinate { x: 1, y: 0 },
-          Orientation::SOUTH => Coordinate { x: 0, y: -1 },
-          Orientation::WEST => Coordinate { x: -1, y: 0 },
+            Orientation::NORTH => Coordinate { x: 0, y: 1 },
+            Orientation::EAST => Coordinate { x: 1, y: 0 },
+            Orientation::SOUTH => Coordinate { x: 0, y: -1 },
+            Orientation::WEST => Coordinate { x: -1, y: 0 },
         }
     }
 
     pub fn from(ori_data: &Orientation) -> Self {
         match ori_data {
-          Orientation::NORTH => Orientation::NORTH,
-          Orientation::EAST => Orientation::EAST,
-          Orientation::SOUTH => Orientation::SOUTH,
-          Orientation::WEST => Orientation::WEST,
+            Orientation::NORTH => Orientation::NORTH,
+            Orientation::EAST => Orientation::EAST,
+            Orientation::SOUTH => Orientation::SOUTH,
+            Orientation::WEST => Orientation::WEST,
         }
     }
 }
@@ -63,37 +63,30 @@ pub fn right(orientation: &Orientation) -> Orientation {
 
 impl Coordinate {
     pub fn new(x: i32, y: i32) -> Self {
-      Coordinate {
-        x,y
-      }
+        Coordinate { x, y }
     }
     pub fn x(&self) -> i32 {
         self.x
     }
-    pub fn y(&self) -> i32 {    
+    pub fn y(&self) -> i32 {
         self.y
     }
 }
 
-
 pub struct Position {
-   x: i32,
-   y: i32,
-   orientation: Orientation,
+    x: i32,
+    y: i32,
+    orientation: Orientation,
 }
 
 impl Position {
-    pub fn new (x: i32, y: i32, orientation: Orientation) -> Self {
-      Position {
-        x,
-        y,
-        orientation,
-      }
+    pub fn new(x: i32, y: i32, orientation: Orientation) -> Self {
+        Position { x, y, orientation }
     }
 
     pub fn x(&self) -> i32 {
         self.x
-    } 
+    }
 
     pub fn y(&self) -> i32 {
         self.y
@@ -105,7 +98,13 @@ impl Position {
 
 impl fmt::Display for Position {
     fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-      write!(f, "x:{} y:{} orientation:{}", self.x, self.y, self.orientation.to_string())
+        write!(
+            f,
+            "x:{} y:{} orientation:{}",
+            self.x,
+            self.y,
+            self.orientation.to_string()
+        )
     }
 }
 
@@ -134,12 +133,11 @@ impl fmt::Display for Message {
             Message::Left => write!(f, "Left"),
             Message::Right => write!(f, "Right"),
             Message::Report => write!(f, "Report"),
-            Message::PlaceObject(x,y) => {
+            Message::PlaceObject(x, y) => {
                 write!(f, "PlaceObject {}, {}", x, y)
-            },
-            Message::PlaceRobot(position) =>  {
+            }
+            Message::PlaceRobot(position) => {
                 write!(f, "PlaceRobot {}", position)
-
             }
         }
     }
